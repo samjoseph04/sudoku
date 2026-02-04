@@ -1,0 +1,304 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 600px;
+    width: 100%;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #333;
+    font-size: 32px;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+header p {
+    color: #666;
+    font-size: 14px;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 15px;
+    background: #f5f5f5;
+    border-radius: 8px;
+}
+
+.timer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.timer-label {
+    color: #666;
+}
+
+.timer-value {
+    color: #667eea;
+    font-size: 20px;
+    min-width: 50px;
+}
+
+.difficulty {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.difficulty label {
+    color: #666;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.difficulty select {
+    padding: 8px 12px;
+    border: 2px solid #667eea;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    background: white;
+    color: #333;
+}
+
+.grid-container {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.sudoku-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 1px;
+    background: #333;
+    padding: 1px;
+    border: 3px solid #333;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.sudoku-cell {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border: 1px solid #999;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* 3x3 sub-grid borders */
+.sudoku-cell:nth-child(3n + 1) {
+    border-left: 2px solid #333;
+}
+
+.sudoku-cell:nth-child(3n) {
+    border-right: 2px solid #333;
+}
+
+.sudoku-cell:nth-child(n + 1):nth-child(-n + 3) {
+    border-top: 2px solid #333;
+}
+
+.sudoku-cell:nth-child(n + 7):nth-child(-n + 9) {
+    border-bottom: 2px solid #333;
+}
+
+.sudoku-cell:nth-child(n + 19):nth-child(-n + 21) {
+    border-top: 2px solid #333;
+}
+
+.sudoku-cell:nth-child(n + 25):nth-child(-n + 27) {
+    border-bottom: 2px solid #333;
+}
+
+.sudoku-cell:nth-child(n + 55):nth-child(-n + 57) {
+    border-top: 2px solid #333;
+}
+
+.sudoku-cell:nth-child(n + 61):nth-child(-n + 63) {
+    border-bottom: 2px solid #333;
+}
+
+/* Prefilled cells */
+.sudoku-cell.prefilled {
+    background: #e8e8e8;
+    color: #333;
+    font-weight: 700;
+    cursor: default;
+}
+
+/* User input cells */
+.sudoku-cell.editable {
+    color: #667eea;
+}
+
+.sudoku-cell.editable:hover {
+    background: #f0f0f0;
+}
+
+.sudoku-cell.editable:focus {
+    outline: 2px solid #667eea;
+    outline-offset: -2px;
+    background: #f9f9f9;
+}
+
+/* Selected cell */
+.sudoku-cell.selected {
+    background: #e3f2fd;
+    outline: 2px solid #667eea;
+    outline-offset: -2px;
+}
+
+/* Invalid cell */
+.sudoku-cell.invalid {
+    background: #ffcdd2;
+    color: #c62828;
+}
+
+/* Correct cell */
+.sudoku-cell.correct {
+    background: #c8e6c9;
+    color: #2e7d32;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: #667eea;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #5568d3;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background: #f0f0f0;
+    color: #333;
+    border: 2px solid #667eea;
+}
+
+.btn-secondary:hover {
+    background: #667eea;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.2);
+}
+
+.btn-secondary:active {
+    transform: translateY(0);
+}
+
+.message {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 15px;
+    border-radius: 8px;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.message.success {
+    background: #c8e6c9;
+    color: #2e7d32;
+}
+
+.message.error {
+    background: #ffcdd2;
+    color: #c62828;
+}
+
+.message.info {
+    background: #bbdefb;
+    color: #1565c0;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    .sudoku-cell {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .game-info {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .controls {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
